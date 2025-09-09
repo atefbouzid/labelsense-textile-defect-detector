@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  datadoit:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./outputs:/app/outputs
+      - ./models:/app/models
+    environment:
+      - FLASK_ENV=production
+      - SECRET_KEY=your-secure-secret-key-here
+    restart: unless-stopped

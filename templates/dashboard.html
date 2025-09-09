@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Defect Detection</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="model-selection-container">
+            <h2>Choose Detection Model</h2>
+            <div class="model-cards">
+                <div class="model-card selected" data-model="standard">
+                    <div class="model-header">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Standard Detection</h3>
+                    </div>
+                    <div class="model-body">
+                        <p class="model-description">Fast and efficient detection suitable for most cases</p>
+                        <ul class="model-features">
+                            <li><i class="fas fa-tachometer-alt"></i> Fast (0.5-1s per image)</li>
+                            <li><i class="fas fa-check"></i> Good accuracy for clear defects</li>
+                            <li><i class="fas fa-coins"></i> 0.1 credits per image</li>
+                        </ul>
+                    </div>
+                    <button class="select-model-btn active" data-model="standard">
+                        <i class="fas fa-check-circle"></i> Selected
+                    </button>
+                </div>
+
+                <div class="model-card" data-model="professional">
+                    <div class="model-header">
+                        <i class="fas fa-crown"></i>
+                        <h3>Professional Detection</h3>
+                    </div>
+                    <div class="model-body">
+                        <p class="model-description">High-precision detection for challenging cases</p>
+                        <ul class="model-features">
+                            <li><i class="fas fa-tachometer-alt"></i> Standard (1-2s per image)</li>
+                            <li><i class="fas fa-chart-line"></i> Superior accuracy, better at subtle defects</li>
+                            <li><i class="fas fa-coins"></i> 0.2 credits per image</li>
+                        </ul>
+                    </div>
+                    <button class="select-model-btn" data-model="professional">
+                        <i class="fas fa-circle"></i> Select
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-container">
+            <div class="main-content">
+                <div class="upload-container" id="drop-zone">
+                    <div class="upload-box">
+                        <i class="fas fa-cloud-upload-alt upload-icon"></i>
+                        <h3>Drag and drop images here</h3>
+                        <p>or</p>
+                        <label for="file-input" class="file-input-label">
+                            <input type="file" id="file-input" multiple accept="image/*" class="hidden-file-input" aria-label="Upload images for defect detection">
+                            <button type="button" onclick="document.getElementById('file-input').click()">Choose Files</button>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button id="detect-btn" class="primary-btn" onclick="detectDefects()">
+                        <i class="fas fa-search"></i> Detect Defects
+                    </button>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span id="total-images">0</span>
+                            <label>Total Images</label>
+                        </div>
+                        <div class="stat-item">
+                            <span id="defect-images">0</span>
+                            <label>Images with Defects</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="main-image-container" id="main-image-container">
+                    <div class="image-comparison" id="image-comparison">
+                        <p class="no-image-text">Select an image to view</p>
+                    </div>
+                </div>
+                
+                <div class="image-actions">
+                    <button class="action-btn" onclick="toggleComparison()">
+                        <i class="fas fa-columns"></i>
+                        <span>Compare</span>
+                    </button>
+                    <button class="action-btn" onclick="downloadImage()">
+                        <i class="fas fa-download"></i>
+                        <span>Download</span>
+                    </button>
+                    <button class="action-btn" onclick="shareImage()">
+                        <i class="fas fa-share-alt"></i>
+                        <span>Share</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <h2>Uploaded Images</h2>
+                <div class="thumbnail-container">
+                    <div class="thumbnail-grid" id="thumbnail-grid"></div>
+                </div>
+                
+                <div class="confidence-slider-container">
+                    <h3>Detection Parameters</h3>
+                    <div class="slider-group">
+                        <label>Confidence Threshold</label>
+                        <input type="range" class="confidence-slider" id="confidence-slider" min="0" max="100" value="50" aria-label="Confidence Threshold">
+                        <div class="confidence-value" id="confidence-value">50%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="loading-spinner"></div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html> 

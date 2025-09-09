@@ -1,0 +1,18 @@
+# Web Framework
+flask==2.3.3
+werkzeug==2.3.7
+
+# Computer Vision & ML
+ultralytics==8.0.196
+opencv-python==4.8.1.78
+torch>=1.13.0
+torchvision>=0.14.0
+numpy>=1.21.0
+Pillow>=9.0.0
+
+# Production Server
+gunicorn>=20.1.0
+
+# Development & Testing
+pytest>=7.0.0
+pytest-flask>=1.2.0
