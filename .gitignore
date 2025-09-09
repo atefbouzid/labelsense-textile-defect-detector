@@ -69,4 +69,5 @@ outputs/*
 # Data directories (if large)
 data/raw/*
 data/processed/*
+imgs/VD_DEMO.mp4
 

@@ -97,7 +97,7 @@ labelsense-textile-defect-detector/
 ## 🎮 Demo
 
 Watch our comprehensive demo showcasing the system's capabilities:
-[![Demo Video](imgs/VD_DEMO.mp4)](imgs/VD_DEMO.mp4)
+[📹 View Demo Video](https://drive.google.com/file/d/1TgZ86sTXCaYk1VRkWfbvCVBtykCmHKya/view?usp=sharing)
 
 ## 🔧 Configuration
 
