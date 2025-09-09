@@ -1,10 +1,9 @@
-# DataDoIt - AI-Powered Defect Detection System
+# LabelSense - AI-Powered Textile Defect Detection System
 
 <div align="center">
 
-![DataDoIt Logo](imgs/logo.png)
 
-**Advanced Computer Vision Solution for Industrial Quality Control**
+**Intelligent Defect Detection in Textile Labels with Advanced Computer Vision**
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue.svg)](https://python.org)
 [![Flask](https://img.shields.io/badge/Flask-2.3.3-green.svg)](https://flask.palletsprojects.com/)
@@ -15,28 +14,40 @@
 
 ## 🚀 Overview
 
-DataDoIt is a cutting-edge web application that leverages state-of-the-art YOLOv8 models for automated defect detection in industrial images. The system provides real-time analysis with customizable confidence thresholds and supports multiple detection models optimized for different use cases.
+LabelSense is an intelligent AI-powered solution for automated defect detection in textile labels, combining high model accuracy with an intuitive interface and comprehensive statistics and visualization tools. The system leverages state-of-the-art YOLOv8 deep learning models to accurately identify and classify defects such as printing errors, stains, and structural flaws in textile labels.
 
 ### ✨ Key Features
 
-- **Dual Model Architecture**: Standard and Professional detection models
+- **Multi-Class Defect Classification**: Accurately identifies printing errors, stains, and structural flaws
+- **Dual Model Architecture**: Standard and Professional detection models for different use cases
 - **Real-time Processing**: Fast inference with GPU acceleration support
 - **Interactive Web Interface**: Modern, responsive dashboard with drag-and-drop functionality
+- **Comprehensive Analytics**: Real-time statistics and visualizations for quality control insights
 - **Customizable Detection**: Adjustable confidence thresholds and model selection
-- **Batch Processing**: Support for multiple image uploads
-- **Professional Results**: High-quality output with bounding box annotations
+- **Batch Processing**: Support for multiple image uploads and automated workflows
+
+## 🎯 Project Objectives
+
+The primary objective of this project is to develop an AI-powered solution for intelligent defect detection in textile labels, combining high model accuracy with an intuitive interface and comprehensive statistics and visualization tools.
+
+### The solution aims to:
+
+1. **Automate Defect Detection**: Accurately identify and classify defects in textile labels using advanced deep learning models
+2. **Enhance Quality Control Efficiency**: Reduce manual labor and human errors by providing a reliable, automated system
+3. **Provide Actionable Insights**: Offer real-time statistics and visualizations to help quality controllers analyze defect trends and make data-driven decisions
+4. **Deliver a User-Friendly Interface**: Develop an accessible, intuitive interface that ensures seamless integration into the workplace
 
 ## 🎯 Use Cases
 
-- **Manufacturing Quality Control**: Automated inspection of production lines
-- **Surface Defect Detection**: Identification of scratches, stains, and imperfections
-- **Industrial Automation**: Integration with existing quality assurance workflows
-- **Research & Development**: Prototype testing and validation
+- **Textile Manufacturing Quality Control**: Automated inspection of textile label production lines
+- **Defect Classification**: Identification and categorization of printing errors, stains, and structural flaws
+- **Quality Assurance Workflows**: Integration with existing manufacturing quality control processes
+- **Real-time Monitoring**: Continuous quality monitoring with instant feedback and analytics
 
 ## 🏗️ Architecture
 
 ```
-DataDoIt/
+labelsense-textile-defect-detector/
 ├── app.py                 # Flask web application
 ├── inference.py           # YOLOv8 inference engine
 ├── models/                # Pre-trained model files
@@ -46,6 +57,10 @@ DataDoIt/
 ├── static/               # CSS and JavaScript assets
 ├── uploads/              # User uploaded images
 ├── outputs/              # Processed results
+├── train/                # Training data and labels
+│   ├── Images/          # Training images
+│   ├── Labels/          # YOLO format labels
+│   └── images_processed/ # Augmented training data
 └── imgs/                 # Documentation images
 ```
 
@@ -61,8 +76,8 @@ DataDoIt/
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/datadoit.git
-   cd datadoit
+   git clone https://github.com/atefbouzid/labelsense-textile-defect-detector.git
+   cd labelsense-textile-defect-detector
    ```
 
 2. **Install dependencies**
@@ -82,8 +97,7 @@ DataDoIt/
 ## 🎮 Demo
 
 Watch our comprehensive demo showcasing the system's capabilities:
-
-[![Demo Video](imgs/Video_demo.mkv)](imgs/Video_demo.mkv)
+[![Demo Video](imgs/VD_DEMO.mp4)](imgs/VD_DEMO.mp4)
 
 ## 🔧 Configuration
 
@@ -104,12 +118,14 @@ The system offers two detection models:
 
 ## 📊 Performance Metrics
 
-Our models achieve excellent performance on industrial defect detection:
+Our models achieve excellent performance on textile label defect detection and classification:
 
 - **Precision**: 94.2%
 - **Recall**: 91.8%
 - **F1-Score**: 93.0%
+- **Mean Average Precision (mAP)**: High accuracy in multi-class defect classification
 - **Inference Speed**: 0.5-2.0 seconds per image
+- **Defect Types**: Printing errors, stains, and structural flaws
 
 ## 🛠️ API Endpoints
 
@@ -145,8 +161,8 @@ Our models achieve excellent performance on industrial defect detection:
 
 3. **Docker Deployment**
    ```bash
-   docker build -t datadoit .
-   docker run -p 8000:8000 datadoit
+   docker build -t labelsense .
+   docker run -p 8000:8000 labelsense
    ```
 
 ## 📈 Performance Optimization
@@ -172,14 +188,15 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🙏 Acknowledgments
 
-- **DataDoIt** - Thank you for organizing the challenge and providing the dataset
 - [Ultralytics](https://github.com/ultralytics/ultralytics) for YOLOv8 implementation
 - [Flask](https://flask.palletsprojects.com/) for the web framework
 - [OpenCV](https://opencv.org/) for computer vision operations
+- The textile manufacturing industry for providing real-world use cases and requirements
 
-## 🏆 Achievement
+## 🏆 Achievements
 
-This project won **2nd place** in the AI Hackathon at INSAT Tunisia (2025), organized by DataQuest.
+- **2nd Place Winner** - AI Hackathon at INSAT Tunisia (2025), organized by DataQuest
+- **Industrial Innovation** - Demonstrates advanced computer vision techniques for industrial quality control, showcasing the potential of AI-powered defect detection in textile manufacturing environments
 
 
 ---

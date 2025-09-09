@@ -1,7 +1,7 @@
-# DataDoIt Project Structure
+# LabelSense Project Structure
 
 ```
-DataDoIt/
+labelsense-textile-defect-detector/
 ├── 📁 Core Application
 │   ├── app.py                 # Flask web application
 │   ├── inference.py           # YOLOv8 inference engine
@@ -14,7 +14,11 @@ DataDoIt/
 │   ├── data/                  # Training and test data
 │   │   ├── raw/              # Original images
 │   │   └── processed/        # Processed results
-│   └── train/                # Training dataset
+│   └── train/                # Training dataset for textile labels
+│       ├── Images/          # Training images (456 textile label images)
+│       ├── Labels/          # YOLO format labels
+│       ├── images_processed/ # Augmented training data
+│       └── train.csv        # Training metadata
 │
 ├── 📁 Web Interface
 │   ├── templates/             # HTML templates
@@ -51,15 +55,16 @@ DataDoIt/
 ## Key Directories
 
 ### `/models/`
-Contains the pre-trained YOLOv8 models:
-- `8n.pt`: Standard model for fast detection
-- `8s.pt`: Professional model for high accuracy
+Contains the pre-trained YOLOv8 models for textile defect detection:
+- `8n.pt`: Standard model for fast detection of printing errors, stains, and structural flaws
+- `8s.pt`: Professional model for high accuracy defect classification
 
 ### `/templates/`
-Flask HTML templates for the web interface:
-- Modern, responsive design
-- Interactive dashboard
-- User authentication
+Flask HTML templates for the textile defect detection interface:
+- Modern, responsive design for quality control workflows
+- Interactive dashboard with real-time defect detection
+- User authentication for secure access
+- Analytics and visualization components
 
 ### `/static/`
 Frontend assets:
@@ -68,23 +73,23 @@ Frontend assets:
 - Font Awesome icons
 
 ### `/uploads/` & `/outputs/`
-User data directories:
-- Uploaded images are stored in `/uploads/`
-- Processed results are saved to `/outputs/`
+User data directories for textile label processing:
+- Uploaded textile label images are stored in `/uploads/`
+- Processed results with defect annotations are saved to `/outputs/`
 - Both directories are gitignored for user privacy
 
 ### `/imgs/`
 Documentation assets:
-- Demo video showcasing the application
-- Performance metrics and training charts
+- Demo video showcasing textile defect detection capabilities
+- Performance metrics and training charts (confusion matrix, evaluation metrics)
 - Project logo and branding materials
 
 ## File Descriptions
 
 | File | Purpose |
 |------|---------|
-| `app.py` | Main Flask application with routing and API endpoints |
-| `inference.py` | YOLOv8 inference engine with custom NMS |
+| `app.py` | Main Flask application with routing and API endpoints for textile defect detection |
+| `inference.py` | YOLOv8 inference engine with custom NMS for defect classification |
 | `requirements.txt` | Python package dependencies |
 | `Dockerfile` | Container configuration for deployment |
 | `docker-compose.yml` | Multi-container orchestration |
@@ -92,6 +97,7 @@ Documentation assets:
 | `LICENSE` | MIT License for open source distribution |
 | `CONTRIBUTING.md` | Guidelines for contributors |
 | `.gitignore` | Git ignore rules for clean repository |
+| `notebook.ipynb` | Development notebook with model training and evaluation |
 
 ## Development Workflow
 
